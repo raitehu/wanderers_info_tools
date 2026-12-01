@@ -1,6 +1,6 @@
 import { DateTime } from "luxon";
 import axios from "axios";
-import { Iconv } from "iconv";
+import iconv from "iconv-lite";
 
 const wikiRootURL = process.env.WIKI_ROOT_URL
 const headers = {
@@ -39,9 +39,7 @@ export class Wiki {
       throw err;
     });
 
-    const str = new Iconv('euc-jp', 'UTF-8//TRANSLIT//IGNORE')
-    .convert(data)
-    .toString();
+    const str = iconv.decode(data, 'euc-jp');
 
     return str;
   }
