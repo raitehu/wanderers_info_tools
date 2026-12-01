@@ -10,7 +10,7 @@ on:
       - wiki-update-notifier/**
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     permissions:
       id-token: write
       contents: read
@@ -18,19 +18,19 @@ jobs:
       name: production
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Setup Node
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
-        node-version: 20
+        node-version: 26
     - run: node --version # DEBUG
     - name: Build
       run: |
         cd wiki-update-notifier
-        npm install
+        npm ci
         zip -r lambda_function.zip .
     - name: Configure AWS
-      uses: aws-actions/configure-aws-credentials@v4
+      uses: aws-actions/configure-aws-credentials@v6
       with:
         aws-region: ${{ vars.AWS_REGION }}
         role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
