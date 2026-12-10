@@ -59,7 +59,7 @@ function buildMessage(tweetDatum) {
     `プリント期限: ${expireDateString}`,
     tweetDatum.TweetURL,
     '',
-    'その他のネップリの一覧および新規登録はこちらから↓',
+    '登録ネップリの一覧および新規登録はこちらから↓',
     process.env.GARLAND_URL,
     '',
     postTime,
