@@ -8,15 +8,14 @@ const reSongURL  = process.env.RE_SONG_URL
 export function noItemsMessage() {
   return [
     "🎪WANDERER'S INFOサービス一覧🎪",
-    '■ 配信予定表 VALIS on Air',
+    '📺️ 配信予定表 VALIS on Air',
     onAirURL,
     "",
-    '■ 歌枠歌唱曲検索 VALIS Re:Song',
+    '🎙️ 歌枠歌唱曲検索 VALIS Re:Song',
     reSongURL,
     "",
-    '■ VALIS FA ネップリ広告 GARLAND:',
-    garlandURL,
-    ""
+    '🖼️ VALIS FA ネップリ広告 GARLAND',
+    garlandURL
   ].join('\n');
 }
 
@@ -26,14 +25,13 @@ export function someItemsMessage(count) {
     'VALIS FA ネップリ広告 GARLANDには',
     `現在${count}件のネップリが登録されています!!`,
     "",
-    '■ 配信予定表 VALIS on Air',
+    '📺️ 配信予定表 VALIS on Air',
     onAirURL,
     "",
-    '■ 歌枠歌唱曲検索 VALIS Re:Song',
+    '🎙️ 歌枠歌唱曲検索 VALIS Re:Song',
     reSongURL,
     "",
-    '■ VALIS FA ネップリ一覧 GARLAND:',
-    garlandURL,
-    ""
+    '🖼️ VALIS FA ネップリ一覧 GARLAND',
+    garlandURL
   ].join('\n');
 }
